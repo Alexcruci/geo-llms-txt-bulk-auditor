@@ -8,5 +8,6 @@
     "templateId": "js-empty"
   },
   "input": "./input_schema.json",
+  "output": "./output_schema.json",
   "dockerfile": "./Dockerfile"
 }
