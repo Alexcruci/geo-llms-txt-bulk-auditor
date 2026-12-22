@@ -1,26 +1,48 @@
-# GEO & `/llms.txt` Bulk AI Search Auditor (Apify Actor)
+# llms.txt, AI Crawler (GPTBot/Claude) & Schema Checker
 
-Audit hundreds or thousands of websites for **AI Search (GEO)** visibility in seconds using lightweight HTTP + Cheerio (zero heavy browser overhead).
+Check whether websites are visible to **ChatGPT Search, Claude, Perplexity, and Google AI Overviews** in bulk.
 
-## What It Extracts (Flat JSON Ready for n8n, Make, Sheets & AI Agents)
-- **0–100 GEO Readiness Score**
-- **`/llms.txt` & `/llms-full.txt` detection** (with SPA HTML-fallback guard)
-- **AI Crawler `robots.txt` Matrix:** `GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended` (`allowed` vs `blocked`)
-- **JSON-LD Structured Data:** Extracted `@type` list & syntax error counter
-- **Answer-Readiness Signals:** Title, meta description length, canonical, OpenGraph, H1/H2 structure, word count, and freshness/author metadata
+Built in lightweight **HTTP + Cheerio** for **SEO/GEO agencies, SaaS marketing teams, n8n/Make workflows, and AI agents (MCP)**.
 
-## Recommended Apify Store Pricing (Pay-Per-Event)
-- **Event:** `site_audited` — **`$0.003` per URL** (`$3.00` per 1,000 audited websites; compute cost `~$0.04` → ~79% net margin).
+## What It Checks Per Website
+- **`/llms.txt` & `/llms-full.txt` Detection:** Verifies real plain-text/Markdown files (automatically filters out SPA HTML 200 fallbacks).
+- **AI Crawler `robots.txt` Matrix:** Parses `robots.txt` rules for `GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot`, and `Google-Extended` (`allowed` vs `blocked`).
+- **JSON-LD Structured Data:** Extracts every `@type` (`Organization`, `SoftwareApplication`, `FAQPage`, `Product`, `Article`) and flags invalid JSON-LD blocks.
+- **0–100 AI Search (GEO) Readiness Score:** Combines `llms.txt`, crawler access, JSON-LD, meta/canonical/OpenGraph, heading structure, word count, and freshness signals.
 
 ## Example Input
 ```json
 {
   "urls": [
     "https://alexcruci.github.io/agentforge/",
-    "https://stripe.com",
-    "https://supabase.com"
+    "https://stripe.com"
   ],
   "concurrency": 5,
   "timeoutSecs": 10
 }
 ```
+
+## Example Output
+```json
+{
+  "url": "https://alexcruci.github.io/agentforge/",
+  "geoScore": 70,
+  "llmsTxtPresent": false,
+  "blockedAiBots": [],
+  "gptBot": "allowed",
+  "oaiSearchBot": "allowed",
+  "claudeBot": "allowed",
+  "perplexityBot": "allowed",
+  "googleExtended": "allowed",
+  "jsonLdTypes": ["SoftwareApplication"],
+  "hasCanonical": true,
+  "wordCount": 952
+}
+```
+
+## More B2B Lead & Audit Actors by AgentForge
+- [Shopify App Detector & Store Email Scraper](https://apify.com/agent-forge/shopify-ecommerce-app-cro-auditor)
+- [Website Accessibility (WCAG/ADA) & GDPR Cookie Checker](https://apify.com/agent-forge/wcag-eaa-gdpr-lead-auditor)
+- [EU Impressum, VAT Number & Company Email Scraper](https://apify.com/agent-forge/eu-impressum-legal-contact-finder)
+- [Website Tech Stack, Booking & Contact Email Enricher](https://apify.com/agent-forge/local-biz-conversion-enricher)
+- [Free /llms.txt & AI Crawler Generator](https://alexcruci.github.io/agentforge/tools/llms-txt-generator.html)
