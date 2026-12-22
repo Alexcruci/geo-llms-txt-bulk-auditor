@@ -1,0 +1,12 @@
+{
+  "actorSpecification": 1,
+  "name": "geo-llms-txt-bulk-auditor",
+  "title": "GEO & llms.txt Bulk AI Search Auditor",
+  "description": "Fast, lightweight HTTP/Cheerio B2B auditor that scans hundreds of websites for AI Search (GEO) readiness: /llms.txt, /llms-full.txt, robots.txt AI crawlers (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended), JSON-LD schema, and 0-100 GEO score. Built for SEO agencies, n8n, Make, and AI agents.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "./Dockerfile"
+}

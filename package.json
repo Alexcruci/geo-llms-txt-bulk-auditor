@@ -1,0 +1,15 @@
+{
+  "name": "geo-llms-txt-bulk-auditor",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Bulk AI Search (GEO), /llms.txt, AI crawler robots.txt, and JSON-LD Schema Auditor for Apify Store.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test:local": "node src/main.js --local https://alexcruci.github.io/agentforge/"
+  },
+  "dependencies": {
+    "apify": "^3.2.6",
+    "cheerio": "^1.0.0"
+  }
+}
