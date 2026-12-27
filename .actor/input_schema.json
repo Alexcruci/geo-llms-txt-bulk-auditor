@@ -9,9 +9,13 @@
       "description": "List of website URLs or domains to audit for AI Search (GEO) readiness.",
       "editor": "stringList",
       "default": [
+        "https://stripe.com",
+        "https://supabase.com",
         "https://alexcruci.github.io/agentforge/"
       ],
       "prefill": [
+        "https://stripe.com",
+        "https://supabase.com",
         "https://alexcruci.github.io/agentforge/"
       ]
     },
@@ -32,5 +36,7 @@
       "maximum": 30
     }
   },
-  "required": ["urls"]
+  "required": [
+    "urls"
+  ]
 }
