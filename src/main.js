@@ -30,10 +30,12 @@ async function fetchText(url, timeoutMs = 10000) {
       ok: res.ok,
       status: res.status,
       contentType: (res.headers.get("content-type") || "").toLowerCase(),
-      text
+      text,
+      fetchStatus: res.ok ? "ok" : "http_error"
     };
   } catch (err) {
-    return { ok: false, status: 0, contentType: "", text: "", error: err.message };
+    const isTimeout = err?.name === "AbortError" || /abort|timeout/i.test(err?.message || "");
+    return { ok: false, status: 0, contentType: "", text: "", fetchStatus: isTimeout ? "timeout" : "network_error", error: err.message };
   } finally {
     clearTimeout(timer);
   }
@@ -90,9 +92,10 @@ function parseRobots(robotsText) {
 }
 
 export async function auditSite(rawUrl, timeoutMs = 10000) {
+  const checkedAt = new Date().toISOString();
   const parsed = normalizeUrl(rawUrl);
   if (!parsed) {
-    return { inputUrl: rawUrl, error: "Invalid URL", geoScore: 0 };
+    return { checkedAt, fetchStatus: "invalid_url", inputUrl: rawUrl, error: "Invalid URL", geoScore: 0 };
   }
 
   const origin = parsed.origin;
@@ -173,7 +176,8 @@ export async function auditSite(rawUrl, timeoutMs = 10000) {
   if (hasFreshnessSignal) geoScore += 5;
 
   return {
-    auditedAt: new Date().toISOString(),
+    checkedAt,
+    fetchStatus: pageRes.fetchStatus,
     url: parsed.href,
     hostname: parsed.hostname,
     httpStatus: pageRes.status,
